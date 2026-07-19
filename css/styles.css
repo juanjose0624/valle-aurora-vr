@@ -1,0 +1,153 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #07101a;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.vr-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#renderCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+}
+
+.hud,
+.control-dock {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hud {
+  top: 1rem;
+  left: 0;
+  right: 0;
+}
+
+.hud-panel,
+.control-panel,
+.loading-card {
+  color: #f8fbff;
+  background: rgba(7, 16, 26, 0.68);
+  border: 1px solid rgba(218, 236, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(16px);
+}
+
+.hud-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 920px;
+  padding: 0.9rem 1rem;
+}
+
+.hud-copy {
+  max-width: 560px;
+  color: rgba(248, 251, 255, 0.76);
+  font-size: 0.92rem;
+}
+
+.hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.control-dock {
+  right: 1rem;
+  bottom: 1rem;
+  width: min(320px, calc(100vw - 2rem));
+}
+
+.control-panel {
+  padding: 1rem;
+  pointer-events: auto;
+}
+
+.control-panel .form-label,
+.control-panel .form-check-label {
+  color: rgba(248, 251, 255, 0.82);
+}
+
+.control-panel .form-range {
+  accent-color: #75d6ff;
+}
+
+.control-panel .form-check-input:checked {
+  background-color: #54c7a0;
+  border-color: #54c7a0;
+}
+
+.loading-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(84, 199, 160, 0.16), transparent 32%),
+    rgba(7, 16, 26, 0.84);
+}
+
+.loading-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms ease, visibility 260ms ease;
+}
+
+.loading-card {
+  width: min(360px, 100%);
+  padding: 1rem;
+}
+
+.eyebrow {
+  color: rgba(248, 251, 255, 0.68);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .hud {
+    top: 0.75rem;
+  }
+
+  .hud-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    max-width: none;
+  }
+
+  .hud-actions {
+    justify-content: flex-start;
+  }
+
+  .control-dock {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+  }
+}

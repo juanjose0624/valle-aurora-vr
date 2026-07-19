@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Valle Aurora VR</title>
+    <link rel="icon" href="data:,">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <main class="vr-shell">
+      <canvas id="renderCanvas" aria-label="Paisaje 3D interactivo"></canvas>
+
+      <section class="hud container-fluid">
+        <div class="hud-panel">
+          <div>
+            <p class="eyebrow mb-1">Babylon.js + WebXR</p>
+            <h1 class="h5 mb-1">Valle Aurora Nórdico</h1>
+            <p class="hud-copy mb-0">Explora un paisaje nocturno con agua, montañas, luces flotantes.</p>
+          </div>
+
+          <div class="hud-actions">
+            <span id="sceneStatus" class="badge text-bg-dark">Cargando escena</span>
+            <button id="resetViewButton" class="btn btn-sm btn-light" type="button">Centrar vista</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-dock" aria-label="Controles del paisaje">
+        <div class="control-panel">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+            <h2 class="h6 mb-0">Ambiente</h2>
+            <span id="fpsCounter" class="badge text-bg-secondary">-- fps</span>
+          </div>
+
+          <label for="timeOfDay" class="form-label">Hora del cielo</label>
+          <input id="timeOfDay" class="form-range" type="range" min="0" max="1" step="0.01" value="0.25">
+
+          <label for="mistLevel" class="form-label mt-3">Niebla</label>
+          <input id="mistLevel" class="form-range" type="range" min="0" max="1" step="0.01" value="0.45">
+
+          <div class="form-check form-switch mt-3">
+            <input id="firefliesToggle" class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label" for="firefliesToggle">Luces flotantes</label>
+          </div>
+        </div>
+      </aside>
+
+      <section id="loadingScreen" class="loading-screen" aria-live="polite">
+        <div class="loading-card">
+          <p class="eyebrow mb-2">Preparando escena</p>
+          <div class="progress" role="progressbar" aria-label="Carga del paisaje">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
